@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Design Language Visualiser (Tauri)</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <main>
+    <header class="row">
+      <h1>Design Language Visualiser</h1>
+      <button id="theme"></button>
+    </header>
+
+    <div id="materials"></div>
+
+    <section>
+      <h2>Saved styles</h2>
+      <form class="row" id="saveForm">
+        <input id="styleName" placeholder="Name" aria-label="Style name" maxlength="32" autocomplete="off" spellcheck="false" />
+        <button id="save"></button>
+      </form>
+      <div class="row wrap" id="saved"></div>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <div class="row wrap" id="backdrops"></div>
+
+    <div class="stage">
+      <section class="panel" id="preview">
+        <div class="dots" id="macChrome"><i></i><i></i><i></i></div>
+        <div class="caption" id="windowsChrome">
+          <span>Window</span>
+          <svg viewBox="0 0 16 16"><path d="M3.5 8.5h9" /></svg>
+          <svg viewBox="0 0 16 16"><path d="M3.5 3.5h9v9h-9z" /></svg>
+          <svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+        </div>
+        <h3>Preview</h3>
+        <p>Live style: preset values plus whatever the sliders have changed. Glass blurs the scene behind it; the other languages are opaque and care more about edges and shadows.</p>
+        <p class="small" id="contrast"></p>
+        <p class="small" id="facts"></p>
+        <div class="row">
+          <button id="previewPrimary" tabindex="-1">Primary</button>
+          <button id="previewSecondary" tabindex="-1">Secondary</button>
+        </div>
+      </section>
+
+      <aside class="panel" id="controls">
+        <h3>Tweak</h3>
+        <div id="sliders"></div>
+        <div class="row wrap">
+          <button id="reset">Reset to preset</button>
+          <button data-export="css">Copy as CSS</button>
+          <button data-export="json">JSON</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+<script src="main.js"></script>
+</body>
+</html>
