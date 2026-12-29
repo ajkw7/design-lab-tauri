@@ -168,14 +168,18 @@ impl GlassStyle {
                 css_color(alpha(Color::WHITE, self.emboss))
             );
         }
-        let blur = match self.backdrop_blur {
-            blur if blur <= 0.0 => String::new(),
-            blur if SATURATE == 1.0 => format!("backdrop-filter: blur({blur:.1}px);\n"),
-            blur => format!(
-                "backdrop-filter: blur({blur:.1}px) saturate({:.0}%);\n",
+        let filter = match self.backdrop_blur {
+            blur if blur <= 0.0 => None,
+            blur if SATURATE == 1.0 => Some(format!("blur({blur:.1}px)")),
+            blur => Some(format!(
+                "blur({blur:.1}px) saturate({:.0}%)",
                 SATURATE * 100.0
-            ),
+            )),
         };
+        // Safari and the macOS webview need the prefix before version 18.
+        let blur = filter.map_or(String::new(), |filter| {
+            format!("-webkit-backdrop-filter: {filter};\nbackdrop-filter: {filter};\n")
+        });
         // The border replaces the fill, it is not painted on top of it.
         format!(
             "color: {};\nbackground: {};\nbackground-clip: padding-box;\nborder: {:.1}px solid {};\nborder-radius: {:.1}px;\nbox-shadow: {shadow};\n{blur}",
@@ -1236,6 +1240,11 @@ mod tests {
         // Glass blurs what is behind it.
         let css = Material::Regular.style(true).to_css(INK);
         assert!(css.contains("\nbackdrop-filter: blur(20.0px)"), "{css}");
+        // For Safari and the macOS webview before version 18.
+        assert!(
+            css.contains("\n-webkit-backdrop-filter: blur(20.0px)"),
+            "{css}"
+        );
     }
 
     #[test]
